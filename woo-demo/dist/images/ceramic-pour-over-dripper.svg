@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<rect width="800" height="800" fill="#f7f1e8"/>
+<circle cx="400" cy="430" r="300" fill="#c8813a" opacity=".12"/>
+<path d="M260 300 L540 300 L450 520 L350 520 Z" fill="#c8813a"/><rect x="300" y="520" width="200" height="30" rx="10" fill="#c8813a"/><rect x="230" y="560" width="340" height="40" rx="12" fill="#2b1d14"/>
+<text x="400" y="700" font-size="34" font-weight="700" text-anchor="middle" fill="#2b1d14" font-family="Arial">Ceramic Pour-Over Dripper</text>
+</svg>

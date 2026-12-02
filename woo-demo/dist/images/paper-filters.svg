@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<rect width="800" height="800" fill="#f7f1e8"/>
+<circle cx="400" cy="430" r="300" fill="#c8813a" opacity=".12"/>
+<path d="M280 280 L520 280 L460 560 L340 560 Z" fill="#f2e8d8" stroke="#c8b08f" stroke-width="6"/><path d="M300 310 L500 310 L445 540 L355 540 Z" fill="#fffaf2" stroke="#c8b08f" stroke-width="4"/>
+<text x="400" y="700" font-size="34" font-weight="700" text-anchor="middle" fill="#2b1d14" font-family="Arial">Paper Filters (100 pcs)</text>
+</svg>

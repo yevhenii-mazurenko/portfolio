@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<rect width="800" height="800" fill="#f7f1e8"/>
+<circle cx="400" cy="430" r="300" fill="#c8813a" opacity=".12"/>
+<rect x="270" y="320" width="230" height="280" rx="30" fill="#e0c9a6"/><path d="M500 380 Q590 380 590 460 Q590 540 500 540" stroke="#e0c9a6" stroke-width="34" fill="none"/><path d="M330 290 Q350 250 330 210 M390 290 Q410 250 390 210 M450 290 Q470 250 450 210" stroke="#c8813a" stroke-width="10" fill="none" stroke-linecap="round"/>
+<text x="400" y="700" font-size="34" font-weight="700" text-anchor="middle" fill="#2b1d14" font-family="Arial">Lumo Stoneware Mug</text>
+</svg>

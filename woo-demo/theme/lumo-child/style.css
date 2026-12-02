@@ -1,0 +1,87 @@
+/*
+Theme Name:   Lumo Child
+Template:     storefront
+Description:  Child theme for the Lumo Roastery WooCommerce portfolio demo.
+Version:      1.0.0
+Text Domain:  lumo-child
+*/
+
+:root {
+	--lumo-dark: #2b1d14;
+	--lumo-accent: #c8813a;
+	--lumo-cream: #f7f1e8;
+	--lumo-text: #3a2a1f;
+}
+
+body {
+	background: var(--lumo-cream);
+	color: var(--lumo-text);
+}
+
+/* Header */
+.site-header {
+	background: var(--lumo-dark) !important;
+	border-bottom: 3px solid var(--lumo-accent);
+}
+.site-header .site-title a,
+.site-header .site-description,
+.main-navigation ul li a,
+.site-header-cart .cart-contents,
+.site-header-cart .cart-contents .amount {
+	color: var(--lumo-cream) !important;
+}
+.main-navigation ul li a:hover,
+.site-header-cart .cart-contents:hover {
+	color: var(--lumo-accent) !important;
+}
+.storefront-primary-navigation { background: transparent; }
+
+/* Buttons */
+button, input[type="button"], input[type="submit"], .button, .added_to_cart,
+.wc-block-components-button {
+	background: var(--lumo-accent) !important;
+	border-color: var(--lumo-accent) !important;
+	color: #fff !important;
+	border-radius: 999px;
+	font-weight: 600;
+}
+button:hover, .button:hover { background: var(--lumo-dark) !important; border-color: var(--lumo-dark) !important; }
+
+/* Hero */
+.lumo-hero {
+	background: linear-gradient(120deg, var(--lumo-dark) 0%, #4a3020 60%, var(--lumo-accent) 140%);
+	color: var(--lumo-cream);
+	padding: 4.5em 2em;
+	margin: -2.6em 0 3em;
+	text-align: center;
+	border-radius: 0 0 24px 24px;
+}
+.lumo-hero h1 { color: #fff; font-size: 2.6em; margin-bottom: .3em; letter-spacing: -.02em; }
+.lumo-hero p { font-size: 1.15em; opacity: .9; max-width: 36em; margin: 0 auto 1.5em; }
+.lumo-hero .lumo-usps { display: flex; gap: 1.5em; justify-content: center; flex-wrap: wrap; margin-top: 1.8em; font-size: .95em; }
+.lumo-hero .lumo-usps span::before { content: "\2713  "; color: var(--lumo-accent); font-weight: 700; }
+
+/* Product grid */
+ul.products li.product {
+	background: #fff;
+	border-radius: 16px;
+	padding: 1em 1em 1.4em;
+	box-shadow: 0 2px 10px rgba(43, 29, 20, .07);
+	position: relative;
+	transition: transform .15s ease, box-shadow .15s ease;
+}
+ul.products li.product:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(43, 29, 20, .13); }
+ul.products li.product img { border-radius: 12px; width: 100%; height: auto; }
+ul.products li.product .woocommerce-loop-product__title { color: var(--lumo-dark); font-weight: 600; }
+.price, ul.products li.product .price { color: var(--lumo-accent) !important; font-weight: 700; }
+.onsale { background: #b8432f; color: #fff; border: 0; border-radius: 999px; }
+
+/* Footer */
+.site-footer { background: var(--lumo-dark); color: #cdbfae; }
+.site-footer a { color: var(--lumo-accent); }
+.lumo-demo-note { text-align: center; font-size: .85em; padding: 1em 0 0; opacity: .8; }
+
+@media (max-width: 768px) {
+	.lumo-hero { padding: 3em 1.2em; }
+	.lumo-hero h1 { font-size: 1.9em; }
+}

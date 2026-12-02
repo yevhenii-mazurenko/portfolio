@@ -1,0 +1,17 @@
+# Portfolio: e-commerce, product data, Python automation
+
+Yevhenii Mazurenko. Freelancer based in Slovakia (CET), working in English, Ukrainian and Russian.
+
+Three small, working demo projects. Each folder has its own README with details and run instructions.
+
+| Project | What it shows | Stack |
+|---|---|---|
+| [woo-demo](woo-demo/) | **Lumo Roastery**, a WooCommerce demo store: Storefront child theme, custom plugin (grind option saved to orders, free-shipping progress bar, badges, dispatch countdown), EUR / SK+CZ shipping setup, 12-product catalog plus a native WooCommerce CSV import file. Runs in the browser via WordPress Playground, no hosting needed. | WordPress, WooCommerce, PHP, Python build script |
+| [scraper-demo](scraper-demo/) | Product catalog scraper: walks all pages of a store, collects 1,000 products in parallel with retries, exports a styled Excel file with a per-category summary sheet. | Python, requests, BeautifulSoup, openpyxl |
+| [shorts-maker](shorts-maker/) | Long video to vertical 9:16 Short with word-by-word animated captions: Whisper transcription with word timestamps, ASS captions, ffmpeg render, plus a `.srt` export. | Python, faster-whisper, ffmpeg |
+
+## Live store demo
+
+The WooCommerce demo boots from a single link stored in [`woo-demo/dist/demo-url.txt`](woo-demo/dist/demo-url.txt). Open the file and paste the link into a browser; the first load takes about 30–60 seconds.
+
+All products, prices and brands in the demos are fictional. The scraper targets [books.toscrape.com](https://books.toscrape.com), a sandbox site made for scraping practice.
