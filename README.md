@@ -6,7 +6,7 @@ Three small, working demo projects. Each folder has its own README with details 
 
 | Project | What it shows | Stack |
 |---|---|---|
-| [woo-demo](woo-demo/) | **Lumo Roastery**, a WooCommerce demo store: Storefront child theme, custom plugin (grind option saved to orders, free-shipping progress bar, badges, dispatch countdown), EUR / SK+CZ shipping setup, 12-product catalog plus a native WooCommerce CSV import file. Runs in the browser via WordPress Playground, no hosting needed. | WordPress, WooCommerce, PHP, Python build script |
+| [woo-demo](woo-demo/) | **Lumo Roastery**, a WooCommerce demo store: Storefront child theme, custom plugin (grind option saved to orders, free-shipping progress bar, badges, dispatch countdown), EUR / SK+CZ shipping setup, 12-product catalog plus a native WooCommerce CSV import file. Runs in the browser via WordPress Playground, no hosting needed. Includes a **[UX / CRO audit](woo-demo/AUDIT.md)** of the store with 4 fixes implemented. | WordPress, WooCommerce, PHP, Python build script |
 | [scraper-demo](scraper-demo/) | Product catalog scraper: walks all pages of a store, collects 1,000 products in parallel with retries, exports a styled Excel file with a per-category summary sheet. | Python, requests, BeautifulSoup, openpyxl |
 | [shorts-maker](shorts-maker/) | Long video to vertical 9:16 Short with word-by-word animated captions: Whisper transcription with word timestamps, ASS captions, ffmpeg render, plus a `.srt` export. | Python, faster-whisper, ffmpeg |
 

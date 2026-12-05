@@ -130,3 +130,119 @@ add_action( 'woocommerce_single_product_summary', function () {
 	echo '<p class="lumo-dispatch" style="background:#fff;border-left:4px solid #c8813a;padding:.7em 1em;border-radius:6px">&#128666; '
 		. wp_kses_post( $msg ) . ' Delivery to Slovakia &amp; Czechia in 1&ndash;2 working days.</p>';
 }, 25 );
+
+/* ===========================================================================
+ * Fixes from the UX / CRO audit (see AUDIT.md)
+ * ======================================================================== */
+
+/* ---------------------------------------------------------------------------
+ * 5. [Audit #1] Coffee in the grid: "Choose grind" instead of a blind
+ *    "Add to cart" that silently put whole beans in the cart.
+ * ------------------------------------------------------------------------ */
+
+add_filter( 'woocommerce_loop_add_to_cart_link', function ( $html, $product ) {
+	if ( ! lumo_is_coffee( $product->get_id() ) || ! $product->is_in_stock() ) {
+		return $html;
+	}
+	return sprintf(
+		'<a href="%s" class="button lumo-choose-grind" aria-label="%s">Choose grind</a>',
+		esc_url( $product->get_permalink() ),
+		esc_attr( sprintf( 'Choose grind for %s', $product->get_name() ) )
+	);
+}, 10, 2 );
+
+/* ---------------------------------------------------------------------------
+ * 6. [Audit #2] Unit price for coffee (EU Directive 98/6/EC):
+ *    "250 g · 5,16 € / 100 g" under every coffee price.
+ * ------------------------------------------------------------------------ */
+
+function lumo_unit_price_html( $product ) {
+	if ( ! lumo_is_coffee( $product->get_id() ) ) {
+		return '';
+	}
+	$grams = (float) $product->get_weight() * 1000; // net weight stored in kg
+	$price = (float) wc_get_price_to_display( $product );
+	if ( $grams <= 0 || $price <= 0 ) {
+		return '';
+	}
+	return sprintf(
+		'<span class="lumo-unit-price" style="display:block;font-size:.8em;color:#7a6a5c;font-weight:400">%d g &middot; %s / 100 g</span>',
+		(int) $grams,
+		wc_price( $price / $grams * 100 )
+	);
+}
+
+add_filter( 'woocommerce_get_price_html', function ( $html, $product ) {
+	return $html . lumo_unit_price_html( $product );
+}, 20, 2 );
+
+/* ---------------------------------------------------------------------------
+ * 7. [Audit #3] Free-shipping helper in the cart: suggest products that
+ *    close the gap ("Add Paper Filters and you're almost there").
+ * ------------------------------------------------------------------------ */
+
+add_action( 'woocommerce_before_cart_table', function () {
+	if ( ! WC()->cart ) {
+		return;
+	}
+	$left = LUMO_FREE_SHIPPING_FROM - (float) WC()->cart->get_displayed_subtotal();
+	if ( $left <= 0 ) {
+		return;
+	}
+	$in_cart = array_map( fn( $item ) => $item['product_id'], WC()->cart->get_cart() );
+	$items   = wc_get_products( array( 'status' => 'publish', 'stock_status' => 'instock', 'limit' => -1, 'exclude' => $in_cart ) );
+
+	// Products whose price is closest to the missing amount: small add-ons, not a 49 EUR grinder.
+	usort( $items, fn( $a, $b ) => abs( (float) $a->get_price() - $left ) <=> abs( (float) $b->get_price() - $left ) );
+	$items = array_slice( $items, 0, 3 );
+	if ( ! $items ) {
+		return;
+	}
+	echo '<div class="lumo-gap" style="margin:-.5em 0 1.5em"><strong>Complete your order:</strong><ul style="list-style:none;margin:.5em 0 0;display:flex;gap:.6em;flex-wrap:wrap">';
+	foreach ( $items as $p ) {
+		printf(
+			'<li style="background:#fff;border-radius:10px;padding:.5em .8em"><a href="%s">%s</a> &ndash; %s</li>',
+			esc_url( $p->get_permalink() ),
+			esc_html( $p->get_name() ),
+			wp_kses_post( wc_price( wc_get_price_to_display( $p ) ) )
+		);
+	}
+	echo '</ul></div>';
+} );
+
+/* ---------------------------------------------------------------------------
+ * 8. [Audit #4] Grind can be changed in the cart, not only on the product page.
+ * ------------------------------------------------------------------------ */
+
+// Printed after the product name (an action, so the <select> is not stripped by wp_kses).
+add_action( 'woocommerce_after_cart_item_name', function ( $cart_item, $key ) {
+	if ( empty( $cart_item['lumo_grind'] ) ) {
+		return;
+	}
+	printf( '<br><label style="font-size:.85em">Grind: <select name="lumo_cart_grind[%s]" style="margin-top:.4em">', esc_attr( $key ) );
+	foreach ( LUMO_GRINDS as $g => $label ) {
+		printf( '<option value="%s"%s>%s</option>', esc_attr( $g ), selected( $g, $cart_item['lumo_grind'], false ), esc_html( $label ) );
+	}
+	echo '</select></label>';
+}, 10, 2 );
+
+add_filter( 'woocommerce_get_item_data', function ( $item_data, $cart_item ) {
+	// On the cart page the editable select replaces the read-only "Grind" line.
+	if ( is_cart() ) {
+		$item_data = array_values( array_filter( $item_data, fn( $row ) => 'Grind' !== $row['key'] ) );
+	}
+	return $item_data;
+}, 20, 2 );
+
+add_action( 'woocommerce_update_cart_action_cart_updated', function ( $updated ) {
+	$posted = wp_unslash( $_POST['lumo_cart_grind'] ?? array() ); // phpcs:ignore WordPress.Security.NonceVerification -- WC verifies the cart nonce before this hook
+	foreach ( (array) $posted as $key => $grind ) {
+		$grind = sanitize_key( $grind );
+		if ( isset( WC()->cart->cart_contents[ $key ] ) && array_key_exists( $grind, LUMO_GRINDS ) ) {
+			WC()->cart->cart_contents[ $key ]['lumo_grind'] = $grind;
+			$updated = true;
+		}
+	}
+	WC()->cart->set_session();
+	return $updated;
+} );
