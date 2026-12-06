@@ -22,4 +22,13 @@ Works with nested i18next / react-intl style JSON. With directories, files are p
 
 The demo has 9 kinds of planted errors and all of them are found. See [`demo/report.txt`](demo/report.txt) and [`demo/report.csv`](demo/report.csv), which opens in Excel.
 
+A second set, [`test/`](test/), checks for false alarms on 50 strings typical of an AI coding-agent app (agents, git, rate limits, devices):
+
+```
+python l10n_qa.py test/en test/uk-ok  --glossary glossary.json   # correct translation: 1 hint ("Переглянути diff" is 1.8× longer)
+python l10n_qa.py test/en test/uk-bad --glossary glossary.json   # 5 planted errors: all found
+```
+
+The "Russian verb form" hint looks only at the first word of a string. Buttons start with the verb (`Повторить`), while `-ить` mid-sentence is usually a normal Ukrainian 3rd-person form (`агент просить дозволу`).
+
 The output is a list of findings for a reviewer, not automatic fixes.

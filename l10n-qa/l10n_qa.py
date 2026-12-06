@@ -98,8 +98,12 @@ def check(file, en_map, uk_map, glossary, findings):
             add(key, "placeholder", f"EN {pe} ≠ UK {pu}", en, uk)
         if RU_ONLY.search(uk):
             add(key, "russian_letter", f"російські літери: {''.join(sorted(set(RU_ONLY.findall(uk))))}", en, uk)
-        for w in RU_ENDING.findall(uk):
-            add(key, "maybe_russism", f"«{w}» — схоже на російську форму (укр. інфінітив на -ти); перевірити", en, uk)
+        # only the first word: buttons/actions start with the verb ("Повторить"), while
+        # mid-sentence -ить is usually a normal UK 3rd-person form ("агент просить дозволу")
+        # "{{agent}} просить ...": the first word is a variable, so nothing is flagged
+        first = uk.strip().split(" ", 1)[0].strip(".,!?:;…«»\"'")
+        if RU_ENDING.fullmatch(first):
+            add(key, "maybe_russism", f"«{first}» — схоже на російську форму (укр. інфінітив на -ти); перевірити", en, uk)
         low = uk.lower()
         for r in RUSSISMS:
             if r in low:
@@ -120,8 +124,9 @@ def check(file, en_map, uk_map, glossary, findings):
             add(key, "punctuation", "в UK зайва крапка в кінці (кнопки/заголовки без крапки)", en, uk)
         if len(en) >= 8 and len(uk) / max(len(en), 1) > 1.6:
             add(key, "length", f"UK довший у {len(uk)/len(en):.1f}× — ризик обрізання на телефоні", en, uk)
+        en_text = PH.sub(" ", en)  # {{agent}} is a variable, not the word "agent"
         for term, expected in glossary.items():
-            if re.search(rf"\b{re.escape(term)}\b", en, re.I):
+            if re.search(rf"\b{re.escape(term)}\b", en_text, re.I):
                 exp = expected if isinstance(expected, list) else [expected]
                 if not any(e.lower() in uk.lower() for e in exp):
                     add(key, "glossary", f"«{term}» → очікується {' / '.join(exp)}", en, uk)
