@@ -1,0 +1,28 @@
+Vstup: demo/demo-input.xml — 4 řádků, 11 sloupců
+Mapování sloupců:
+  CODE               <- sku
+  EAN                <- ean
+  NAME               <- name
+  SHORT_DESCRIPTION  <- (nenalezeno / not found)
+  DESCRIPTION        <- description
+  MANUFACTURER       <- manufacturer
+  CATEGORY           <- category
+  PRICE_VAT          <- price_brutto
+  PRICE              <- (nenalezeno / not found)
+  STANDARD_PRICE     <- (nenalezeno / not found)
+  PURCHASE_PRICE     <- (nenalezeno / not found)
+  VAT                <- (nenalezeno / not found)
+  AMOUNT             <- quantity
+  IMAGES             <- images
+  WEIGHT             <- (nenalezeno / not found)
+  VARIANT_GROUP      <- parent_sku
+  VARIANT_PARAMS     <- variant_params
+
+Výstup: demo/shoptet-demo.xml
+  produktů: 3, s variantami: 1 (2 variant), obrázků: 10, vyčištěných popisů: 2
+
+Upozornění (2 produktů):
+  [DEMO-001] 10 obrázků, ponecháno prvních 8
+  [DEMO-003] prázdný popis; bez kategorie – produkt nebude v e-shopu vidět v žádné kategorii; neplatná URL obrázku: obrazek.jpg; bez obrázků; chybí cena
+
+Validace proti products-supplier-v10.rng: OK

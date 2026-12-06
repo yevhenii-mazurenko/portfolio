@@ -1,0 +1,20 @@
+{
+  "session": "сесі",
+  "agent": "агент",
+  "token": "токен",
+  "context window": "контекстне вікно",
+  "repository": "репозитор",
+  "branch": "гілк",
+  "commit": "коміт",
+  "settings": "налаштуван",
+  "notification": "сповіщен",
+  "permission": "дозв",
+  "approve": "схвал",
+  "deny": "відхил",
+  "retry": "повтор",
+  "cancel": "скасу",
+  "sign in": "увійти",
+  "sign out": "вийти",
+  "workspace": "робоч",
+  "pull request": ["pull request", "PR"]
+}

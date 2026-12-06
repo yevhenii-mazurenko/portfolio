@@ -1,0 +1,4 @@
+{"actions":{"retry":"Retry","cancel":"Cancel","approve":"Approve"},
+ "session":{"title":"New session","empty":"No sessions yet...","count_one":"{{count}} session","count_other":"{{count}} sessions",
+ "tokens":"{{used}} of {{total}} tokens used","branch":"Switch branch","pr":"Open pull request"},
+ "settings":{"title":"Settings","notifications":"Push notifications"}}

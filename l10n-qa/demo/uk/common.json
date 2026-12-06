@@ -1,0 +1,4 @@
+{"actions":{"retry":"Повторить","cancel":"Скасувати.","approve":"Approve"},
+ "session":{"title":"Нова сеcія","empty":"Сесій поки немає","count_one":"{{count}} сесія","count_other":"{{count}} сесій",
+ "tokens":"Використано {{used}} з {{totl}} токенів","branch":"Перемкнути  гілку","pr":"Відкрити запит на злиття"},
+ "settings":{"title":"Налаштування"}}

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SHOP>
+  <SHOPITEM>
+    <NAME>Demo mikina s kapucí</NAME>
+    <DESCRIPTION>&lt;p&gt;&lt;strong&gt;Pohodlná&lt;/strong&gt; mikina z bavlny.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;100% bavlna&lt;/li&gt;&lt;li&gt;Praní na 30 °C&lt;/li&gt;&lt;/ul&gt;</DESCRIPTION>
+    <MANUFACTURER>DemoBrand</MANUFACTURER>
+    <CATEGORIES>
+      <CATEGORY>Oblečení &gt; Mikiny</CATEGORY>
+      <DEFAULT_CATEGORY>Oblečení &gt; Mikiny</DEFAULT_CATEGORY>
+    </CATEGORIES>
+    <IMAGES>
+      <IMAGE>https://example.com/img/001-1.jpg</IMAGE>
+      <IMAGE>https://example.com/img/001-2.jpg</IMAGE>
+      <IMAGE>https://example.com/img/001-3.jpg</IMAGE>
+      <IMAGE>https://example.com/img/001-4.jpg</IMAGE>
+      <IMAGE>https://example.com/img/001-5.jpg</IMAGE>
+      <IMAGE>https://example.com/img/001-6.jpg</IMAGE>
+      <IMAGE>https://example.com/img/001-7.jpg</IMAGE>
+      <IMAGE>https://example.com/img/001-8.jpg</IMAGE>
+    </IMAGES>
+    <CODE>DEMO-001</CODE>
+    <EAN>8590000000017</EAN>
+    <VAT>21</VAT>
+    <PRICE_VAT>1299.00</PRICE_VAT>
+    <STOCK>
+      <AMOUNT>12</AMOUNT>
+    </STOCK>
+    <CURRENCY>CZK</CURRENCY>
+  </SHOPITEM>
+  <SHOPITEM>
+    <NAME>Demo tričko</NAME>
+    <DESCRIPTION>&lt;p&gt;Tričko &amp; logo&lt;/p&gt;</DESCRIPTION>
+    <CATEGORIES>
+      <CATEGORY>Oblečení &gt; Trička</CATEGORY>
+      <DEFAULT_CATEGORY>Oblečení &gt; Trička</DEFAULT_CATEGORY>
+    </CATEGORIES>
+    <IMAGES>
+      <IMAGE>https://example.com/img/002-s.jpg</IMAGE>
+      <IMAGE>https://example.com/img/002-m.jpg</IMAGE>
+    </IMAGES>
+    <VARIANTS>
+      <VARIANT>
+        <CODE>DEMO-002-S</CODE>
+        <VAT>21</VAT>
+        <PRICE_VAT>399.00</PRICE_VAT>
+        <STOCK>
+          <AMOUNT>5</AMOUNT>
+        </STOCK>
+        <CURRENCY>CZK</CURRENCY>
+        <IMAGE_REF>https://example.com/img/002-s.jpg</IMAGE_REF>
+        <PARAMETERS>
+          <PARAMETER>
+            <NAME>Velikost</NAME>
+            <VALUE>S</VALUE>
+          </PARAMETER>
+        </PARAMETERS>
+      </VARIANT>
+      <VARIANT>
+        <CODE>DEMO-002-M</CODE>
+        <VAT>21</VAT>
+        <PRICE_VAT>399.00</PRICE_VAT>
+        <STOCK>
+          <AMOUNT>0</AMOUNT>
+        </STOCK>
+        <CURRENCY>CZK</CURRENCY>
+        <IMAGE_REF>https://example.com/img/002-m.jpg</IMAGE_REF>
+        <PARAMETERS>
+          <PARAMETER>
+            <NAME>Velikost</NAME>
+            <VALUE>M</VALUE>
+          </PARAMETER>
+        </PARAMETERS>
+      </VARIANT>
+    </VARIANTS>
+  </SHOPITEM>
+  <SHOPITEM>
+    <NAME>Demo hrnek bez kategorie</NAME>
+    <CODE>DEMO-003</CODE>
+    <VAT>21</VAT>
+    <CURRENCY>CZK</CURRENCY>
+  </SHOPITEM>
+</SHOP>

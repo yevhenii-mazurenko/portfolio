@@ -1,0 +1,13 @@
+﻿file,key,type,detail,en,uk
+common.json,settings.notifications,missing,"ключ є в EN, немає в UK",Push notifications,
+common.json,session.count,plural,"для української потрібні форми ['few', 'many', 'one', 'other'], бракує ['few', 'many']",,
+common.json,actions.retry,maybe_russism,«Повторить» — схоже на російську форму (укр. інфінітив на -ти); перевірити,Retry,Повторить
+common.json,actions.cancel,punctuation,в UK зайва крапка в кінці (кнопки/заголовки без крапки),Cancel,Скасувати.
+common.json,actions.approve,untranslated,збігається з англійським (перевірити: бренд/термін чи пропуск),Approve,Approve
+common.json,actions.approve,glossary,«approve» → очікується схвал,Approve,Approve
+common.json,session.title,mixed_script,латиниця й кирилиця в одному слові: «сеcія»,New session,Нова сеcія
+common.json,session.title,glossary,«session» → очікується сесі,New session,Нова сеcія
+common.json,session.empty,punctuation,"в EN три крапки, в UK немає",No sessions yet...,Сесій поки немає
+common.json,session.tokens,placeholder,"EN ['{{total}}', '{{used}}'] ≠ UK ['{{totl}}', '{{used}}']",{{used}} of {{total}} tokens used,Використано {{used}} з {{totl}} токенів
+common.json,session.branch,spaces,подвійний пробіл,Switch branch,Перемкнути  гілку
+common.json,session.pr,glossary,«pull request» → очікується pull request / PR,Open pull request,Відкрити запит на злиття

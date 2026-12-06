@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product>
+    <sku>DEMO-001</sku>
+    <ean>8590000000017</ean>
+    <name>Demo mikina s kapucí</name>
+    <description><![CDATA[<div style="color:red"><p><b>Pohodlná</b> mikina&nbsp;z bavlny.</p><script>track()</script><ul><li>100% bavlna</li><li>Praní na 30 °C</li></ul><span class="x"></span></div>]]></description>
+    <manufacturer>DemoBrand</manufacturer>
+    <category>Oblečení / Mikiny</category>
+    <price_brutto>1 299,00 Kč</price_brutto>
+    <quantity>12</quantity>
+    <images>
+      <image>https://example.com/img/001-1.jpg</image><image>https://example.com/img/001-2.jpg</image>
+      <image>https://example.com/img/001-3.jpg</image><image>https://example.com/img/001-4.jpg</image>
+      <image>https://example.com/img/001-5.jpg</image><image>https://example.com/img/001-6.jpg</image>
+      <image>https://example.com/img/001-7.jpg</image><image>https://example.com/img/001-8.jpg</image>
+      <image>https://example.com/img/001-9.jpg</image><image>https://example.com/img/001-10.jpg</image>
+    </images>
+  </product>
+  <product>
+    <sku>DEMO-002-S</sku><parent_sku>DEMO-002</parent_sku><variant_params>Velikost:S</variant_params>
+    <name>Demo tričko</name>
+    <description>&lt;p&gt;Tričko &amp;amp; logo&lt;/p&gt;</description>
+    <category>Oblečení &gt; Trička</category>
+    <price_brutto>399</price_brutto><quantity>5</quantity>
+    <images><image>https://example.com/img/002-s.jpg</image></images>
+  </product>
+  <product>
+    <sku>DEMO-002-M</sku><parent_sku>DEMO-002</parent_sku><variant_params>Velikost:M</variant_params>
+    <name>Demo tričko</name>
+    <category>Oblečení &gt; Trička</category>
+    <price_brutto>399</price_brutto><quantity>0</quantity>
+    <images><image>https://example.com/img/002-m.jpg</image></images>
+  </product>
+  <product>
+    <sku>DEMO-003</sku>
+    <name>Demo hrnek bez kategorie</name>
+    <price_brutto></price_brutto>
+    <images><image>obrazek.jpg</image></images>
+  </product>
+</products>

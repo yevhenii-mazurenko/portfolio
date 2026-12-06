@@ -1,0 +1,47 @@
+Ключів EN: 12, знахідок: 12
+  glossary        3
+  punctuation     2
+  missing         1
+  plural          1
+  maybe_russism   1
+  untranslated    1
+  mixed_script    1
+  placeholder     1
+  spaces          1
+
+[missing] common.json :: settings.notifications — ключ є в EN, немає в UK
+    EN: Push notifications
+    UK: 
+[plural] common.json :: session.count — для української потрібні форми ['few', 'many', 'one', 'other'], бракує ['few', 'many']
+[maybe_russism] common.json :: actions.retry — «Повторить» — схоже на російську форму (укр. інфінітив на -ти); перевірити
+    EN: Retry
+    UK: Повторить
+[punctuation] common.json :: actions.cancel — в UK зайва крапка в кінці (кнопки/заголовки без крапки)
+    EN: Cancel
+    UK: Скасувати.
+[untranslated] common.json :: actions.approve — збігається з англійським (перевірити: бренд/термін чи пропуск)
+    EN: Approve
+    UK: Approve
+[glossary] common.json :: actions.approve — «approve» → очікується схвал
+    EN: Approve
+    UK: Approve
+[mixed_script] common.json :: session.title — латиниця й кирилиця в одному слові: «сеcія»
+    EN: New session
+    UK: Нова сеcія
+[glossary] common.json :: session.title — «session» → очікується сесі
+    EN: New session
+    UK: Нова сеcія
+[punctuation] common.json :: session.empty — в EN три крапки, в UK немає
+    EN: No sessions yet...
+    UK: Сесій поки немає
+[placeholder] common.json :: session.tokens — EN ['{{total}}', '{{used}}'] ≠ UK ['{{totl}}', '{{used}}']
+    EN: {{used}} of {{total}} tokens used
+    UK: Використано {{used}} з {{totl}} токенів
+[spaces] common.json :: session.branch — подвійний пробіл
+    EN: Switch branch
+    UK: Перемкнути  гілку
+[glossary] common.json :: session.pr — «pull request» → очікується pull request / PR
+    EN: Open pull request
+    UK: Відкрити запит на злиття
+
+CSV: demo/report.csv
