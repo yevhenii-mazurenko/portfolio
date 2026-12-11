@@ -1,0 +1,24 @@
+{
+  "start_url": "https://books.toscrape.com/catalogue/page-1.html",
+  "item": "article.product_pod",
+  "fields": {
+    "title": "h3 a@title",
+    "price": "p.price_color|number",
+    "in_stock": "p.instock.availability",
+    "url": "h3 a@href"
+  },
+  "next": "li.next a",
+  "max_pages": 3,
+  "detail": {
+    "url_field": "url",
+    "fields": {
+      "category": "ul.breadcrumb li:nth-of-type(3) a",
+      "upc": "table.table tr:nth-of-type(1) td",
+      "stock_count": "p.instock.availability|number",
+      "image": "div.item.active img@src"
+    }
+  },
+  "delay": 0.5,
+  "workers": 4,
+  "output": "books.xlsx"
+}

@@ -1,0 +1,22 @@
+{
+  "start_url": "https://quotes.toscrape.com/page/1/",
+  "item": "div.quote",
+  "fields": {
+    "quote": "span.text",
+    "author": "small.author",
+    "tags": "div.tags meta@content",
+    "author_url": "span a@href"
+  },
+  "next": "li.next a",
+  "max_pages": 10,
+  "detail": {
+    "url_field": "author_url",
+    "fields": {
+      "born": "span.author-born-date",
+      "born_in": "span.author-born-location"
+    }
+  },
+  "dedupe_by": "quote",
+  "delay": 0.3,
+  "output": "quotes.csv"
+}
