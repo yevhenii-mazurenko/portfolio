@@ -2,7 +2,7 @@
 
 Yevhenii Mazurenko. Freelancer based in Slovakia (CET), working in English, Ukrainian and Russian.
 
-Six small, working demo projects. Each folder has its own README with details and run instructions.
+Seven small, working demo projects. Each folder has its own README with details and run instructions.
 
 | Project | What it shows | Stack |
 |---|---|---|
@@ -12,6 +12,7 @@ Six small, working demo projects. Each folder has its own README with details an
 | [scrape-kit](scrape-kit/) | Tools for fast scraping jobs: `sniff.py` checks a site before quoting (bot protection, robots.txt, embedded JSON, JS rendering, item cards, pagination); `scrape.py` is one scraper driven by a JSON config per site, with a 5-item sample mode, parallel detail pages fetched once each, number parsing (£, zł, €) and Excel/CSV output. | Python, requests, BeautifulSoup, openpyxl |
 | [l10n-qa](l10n-qa/) | Automatic QA of a JSON app localization (EN → UK): placeholders, plural forms, russisms, mixed Latin/Cyrillic, punctuation, length (mobile truncation), glossary; report as CSV. | Python |
 | [shorts-maker](shorts-maker/) | Long video to vertical 9:16 Short with word-by-word animated captions: Whisper transcription with word timestamps, ASS captions, ffmpeg render, plus a `.srt` export. | Python, faster-whisper, ffmpeg |
+| [photo-reel](photo-reel/) | Photos + a song → vertical 1080×1920 video with cuts on the beat: own beat tracker (FFT onsets, kick-weighted, follows tempo drift), slow zoom/pan, beat pulse, blurred background for landscape photos, title and closing text. | Python, NumPy, Pillow, ffmpeg |
 
 ## Live store demo
 
