@@ -2,7 +2,7 @@
 
 Yevhenii Mazurenko. Freelancer based in Slovakia (CET), working in English, Ukrainian and Russian.
 
-Seven small, working demo projects. Each folder has its own README with details and run instructions.
+Eight small, working demo projects. Each folder has its own README with details and run instructions.
 
 | Project | What it shows | Stack |
 |---|---|---|
@@ -13,6 +13,7 @@ Seven small, working demo projects. Each folder has its own README with details 
 | [l10n-qa](l10n-qa/) | Automatic QA of a JSON app localization (EN → UK): placeholders, plural forms, russisms, mixed Latin/Cyrillic, punctuation, length (mobile truncation), glossary; report as CSV. | Python |
 | [shorts-maker](shorts-maker/) | Long video to vertical 9:16 Short with word-by-word animated captions: Whisper transcription with word timestamps, ASS captions, ffmpeg render, plus a `.srt` export. | Python, faster-whisper, ffmpeg |
 | [photo-reel](photo-reel/) | Photos + a song → vertical 1080×1920 video with cuts on the beat: own beat tracker (FFT onsets, kick-weighted, follows tempo drift), slow zoom/pan, beat pulse, blurred background for landscape photos, title and closing text. | Python, NumPy, Pillow, ffmpeg |
+| [audio-clean](audio-clean/) | Speech recording → cleaned audio + transcript: mains hum detection with notches only where needed, noise profile learned from the quietest stretch (ffmpeg afftdn), loudness normalization, Whisper transcript to .txt / .srt / .docx with hallucination filtering. Measured on a demo: noise in pauses down 17 dB, before/after audio and spectrogram included. | Python, NumPy, faster-whisper, ffmpeg |
 
 ## Live store demo
 

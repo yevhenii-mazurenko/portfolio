@@ -1,0 +1,5 @@
+demo/*
+!demo/spectrogram.png
+!demo/noisy.mp3
+!demo/noisy_clean.mp3
+!demo/noisy.txt
